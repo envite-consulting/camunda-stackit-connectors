@@ -92,7 +92,8 @@ services:
     ports:
       # Actuator on http://localhost:8086/actuator/health. 8086 keeps host 8080 free for the
       # Orchestration Cluster, and matches the port the official compose gives its connectors.
-      - "8086:8080"
+      # Bound to localhost: the actuator is unauthenticated and this example enables `loggers`.
+      - "127.0.0.1:8086:8080"
     mem_limit: 1g
     restart: on-failure
     environment:
@@ -101,6 +102,12 @@ services:
       CAMUNDA_CLIENT_MODE: self-managed
       CAMUNDA_CLIENT_GRPCADDRESS: http://orchestration:26500
       CAMUNDA_CLIENT_RESTADDRESS: http://orchestration:8080
+
+      # Local demo only: change log levels at runtime (examples/README.md) and show health details.
+      # The image serves neither by default, because the actuator is unauthenticated.
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,metrics,loggers
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW_COMPONENTS: always
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS: always
 
       # STACKIT Object Storage credentials, read from .env. The `:?` form fails `docker compose up`
       # with this message instead of starting a runtime that cannot authenticate and only reports
