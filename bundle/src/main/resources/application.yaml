@@ -80,22 +80,28 @@ management:
     web:
       exposure:
         # Deliberately narrow. `health` backs the container health check, `metrics` backs
-        # monitoring, `loggers` lets you raise a log level at runtime without a restart. Nothing
-        # here is authenticated, so do not expose this port outside the deployment.
+        # monitoring. Nothing here is authenticated, so do not expose this port outside the
+        # deployment.
+        #
+        # `loggers` is NOT listed: it accepts unauthenticated POSTs that change log levels, and at
+        # DEBUG/TRACE the AWS SDK and HTTP client log request headers. Enable it only where the port
+        # is private, e.g. MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,metrics,loggers.
         #
         # `prometheus` is NOT listed: this bundle has no Micrometer registry implementation on its
         # classpath (only micrometer-core), so the endpoint would not exist and listing it would
         # only promise something that answers 500. To scrape Prometheus, add
         # io.micrometer:micrometer-registry-prometheus to bundle/pom.xml and append `prometheus`
         # here.
-        include: health,metrics,loggers
+        include: health,metrics
   endpoint:
     health:
       # Exposes /actuator/health/liveness and /actuator/health/readiness outside Kubernetes too.
       probes:
         enabled: true
-      show-components: always
-      show-details: always
+      # Status only. Component details name the cluster address and internal state to anyone who
+      # can reach the port; set MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS=always to debug locally.
+      show-components: never
+      show-details: never
       group:
         # readiness = "can this runtime do its job": cluster reachable, and - when inbound polling
         # is enabled - the process-definition import caught up. `processDefinitionImport` reports

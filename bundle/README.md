@@ -162,7 +162,7 @@ dashes, dots to underscores (`camunda.client.grpc-address` → `CAMUNDA_CLIENT_G
 | `CAMUNDA_CONNECTOR_SECRETPROVIDER_ENVIRONMENT_PREFIX` | Prefix for environment secrets | `SECRET_` |
 | `CAMUNDA_CONNECTOR_SECRETPROVIDER_CONSOLE_ENABLED` | Read Console-managed secrets (hybrid mode) | `false` |
 | `CAMUNDA_CONNECTOR_POLLING_ENABLED` | Process-definition polling, needed only by inbound connectors; every STACKIT connector is outbound | `false` |
-| `MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE` | Served actuator endpoints | `health,metrics,loggers` |
+| `MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE` | Served actuator endpoints; add `loggers` to change log levels at runtime, only on a private port | `health,metrics` |
 | `LOGGING_LEVEL_DE_ENVITE_CAMUNDA_STACKIT` | Connector log level | `INFO` |
 | `JAVA_TOOL_OPTIONS` | Extra JVM options, e.g. a trust store for a cluster behind a private CA: `-Djavax.net.ssl.trustStore=/certs/truststore.jks -Djavax.net.ssl.trustStorePassword=…`. `JAVAX_NET_SSL_TRUSTSTORE` does **not** work on this image; only `camunda/connectors-bundle`'s start script translates it | unset |
 
@@ -178,7 +178,8 @@ curl -s localhost:8086/actuator/metrics | jq '.names | map(select(startswith("ca
 ```
 
 `readiness` is `DOWN` until the cluster answers a topology request; alert on it. Also served:
-`/actuator/health`, `/health/liveness`, `/health/startup`, `/metrics`, `/loggers`. **None is
+`/actuator/health`, `/health/liveness`, `/health/startup` and `/metrics`. Health answers with the
+status only; set `MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS=always` to see the components. **None is
 authenticated**; do not expose the port outside the deployment. There is no `/actuator/prometheus`
 unless you add `io.micrometer:micrometer-registry-prometheus` to `bundle/pom.xml` and expose
 `prometheus`.
