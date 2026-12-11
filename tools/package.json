@@ -9,6 +9,6 @@
     "validate:templates": "node validate-element-templates.mjs"
   },
   "dependencies": {
-    "@bpmn-io/element-templates-validator": "^2.26.0"
+    "@bpmn-io/element-templates-validator": "^2.27.0"
   }
 }
