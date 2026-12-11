@@ -42,7 +42,9 @@ build early with an actionable message if you bypass the wrapper.
 `unzip` (as in the image `bundle/Dockerfile` builds in) the only-script `mvnw` downloads the
 `-bin.tar.gz` instead of the `-bin.zip`, so a single checksum always fails one of the two.
 Dependabot rewrites that file on every Maven bump; do not add a checksum back. It also commits
-`mvnw.cmd` with CRLF in the index; `git add --renormalize mvnw.cmd` fixes the resulting diff.
+`mvnw.cmd` with CRLF, which is why `.gitattributes` marks `mvnw.cmd -text`: the repository stores
+CRLF as is, so Dependabot's commits no longer show up as a modified file after checkout. Do not
+change that back to `eol=crlf`, and do not commit `mvnw.cmd` with LF.
 
 ```bash
 ./mvnw -B verify                    # everything, including Docker-backed integration tests

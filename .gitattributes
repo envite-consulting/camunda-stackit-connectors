@@ -2,6 +2,7 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 mvnw text eol=lf
+mvnw.cmd -text
 *.jar binary
 *.png binary
 *.zip binary
