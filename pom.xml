@@ -94,7 +94,7 @@
     <version.mockito>5.25.0</version.mockito>
     <version.assertj>3.27.7</version.assertj>
     <version.testcontainers>2.0.5</version.testcontainers>
-    <version.testcontainers-floci>2.17.0</version.testcontainers-floci>
+    <version.testcontainers-floci>2.18.0</version.testcontainers-floci>
     <version.wiremock>3.13.2</version.wiremock>
     <!--
       logback is deliberately NOT pinned here. The Spring Boot BOM manages logback-classic
